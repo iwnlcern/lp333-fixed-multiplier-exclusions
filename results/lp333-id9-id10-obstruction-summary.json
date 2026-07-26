@@ -1,0 +1,135 @@
+{
+  "model": "LP333 nine-compression mod-8 fixed-multiplier obstruction",
+  "status": "Human-readable summary of computed results. Not a machine-checked certificate: the verifiers recompute every fact below independently and do not read this file.",
+  "date": "2026-07-25",
+  "contribution": "Distinct mechanism relative to the pinned public artifact; broader novelty pending specialist review.",
+  "upstream": {
+    "paper": "arXiv:2607.20765",
+    "pinned_commit": "43ddd9107a61197f3b7f91d1233e6dde1097cfbd"
+  },
+  "scope": "Common multipliers, both exactly fixed and up to translation. The mod-8 argument itself is stated for the exactly-fixed case; the normalization result of the paper's Section 2 extends it to translations, since ID 9 and ID 10 are cyclic with ker N_g = im(1-g^-1) = 3Z_333. No claim about non-invariant LP(333), other multiplier groups, or H(668) existence.",
+  "translate_normalization": {
+    "9":  {"generator": 85,  "order": 6, "g_inverse": 286, "N_g": 222, "ker_N_g": "3Z_333", "one_minus_g_inverse": 48,  "image": "3Z_333", "normalizes": true},
+    "10": {"generator": 175, "order": 6, "g_inverse": 196, "N_g": 222, "ker_N_g": "3Z_333", "one_minus_g_inverse": 138, "image": "3Z_333", "normalizes": true},
+    "verifier": "lp333_affine_normalization_verifier.py",
+    "success_marker": "AFFINE NORMALIZATION VERIFIED"
+  },
+  "excluded": [
+    {
+      "id": 9,
+      "elements": [
+        1,
+        73,
+        85,
+        211,
+        232,
+        286
+      ],
+      "order": 6,
+      "mod9_image": [
+        1,
+        4,
+        7
+      ],
+      "mod37_image_order": 6
+    },
+    {
+      "id": 10,
+      "elements": [
+        1,
+        73,
+        121,
+        175,
+        196,
+        322
+      ],
+      "order": 6,
+      "mod9_image": [
+        1,
+        4,
+        7
+      ],
+      "mod37_image_order": 6
+    }
+  ],
+  "argument": {
+    "compression": "m=9, n=37; X=(p,u,v,q,u,v,r,u,v); s=p+q+r; t=u+v",
+    "fixed_entries": "p,q,r are each +/-1 mod 12",
+    "tied_entries": "u,v are odd",
+    "row_sum": "s+3t=1 forces t=0 mod 4 and s=1 mod 12",
+    "lags_1_2_4_5_7_8": "PAF_X=s*t+3*u*v. Since t=0 mod 4 and s is odd, (s-1)t is divisible by 8, so st=t mod 8. The coupled cases t=0 mod 8 => uv=7 and t=4 mod 8 => uv=3 both give PAF_X=5 mod 8.",
+    "lags_3_6": "Write p=eps_p+12P etc. Since s=1 mod 12, exactly two eps values are +1 and one is -1, so their pair-product sum is -1. The 12-multiple correction is 4 times an even integer mod 8, hence pq+qr+rp=7 mod 8. Odd u,v give 3u^2+3v^2=6 mod 8, so PAF_X(3)=5 mod 8; lag 6 follows by symmetry.",
+    "conclusion": "PAF_X(k)=5 mod 8 for every k=1..8",
+    "pair_sum_mod8": 2,
+    "required_pair_sum": -74,
+    "required_pair_sum_mod8": 6,
+    "contradiction": "2 != 6 mod 8"
+  },
+  "enumeration": {
+    "orbits": 59,
+    "orbit_size_histogram": {
+      "1": 3,
+      "3": 2,
+      "6": 54
+    },
+    "space": 3962336,
+    "survivors_rowsum_1": 33342,
+    "lags_1_2_4_5_7_8": {
+      "distinct_values": 228,
+      "range": [
+        -4107,
+        -3
+      ]
+    },
+    "lags_3_6": {
+      "distinct_values": 376,
+      "range": [
+        -1363,
+        8213
+      ]
+    },
+    "residue_set_all_eight_lags": [
+      5
+    ]
+  },
+  "controls": {
+    "id7": {
+      "status": "fully enumerated negative control for this mod-8 test",
+      "verdict": "NOT_EXCLUDED_BY_THIS_MOD8_TEST",
+      "residues_all_eight_lags": [
+        1,
+        5
+      ],
+      "lag1_value_pair": [
+        -67,
+        -7
+      ],
+      "pair_label": "compressed-PAF value-pair control, not a Legendre-pair witness",
+      "separate_status": "independently excluded by the shift-111 certificate"
+    },
+    "id3": {
+      "verdict": "UNKNOWN_CONTROL_ENUMERATION_CAP",
+      "note": "per-lag value sets are not inferred from over-cap enumeration; pinned public ledger remains open"
+    }
+  },
+  "verifiers": {
+    "primary_success_marker": "VERIFIED: IDs 9 and 10 excluded in exactly-fixed scope",
+    "independent_success_marker": "INDEPENDENT AUDIT VERIFIED",
+    "python": "lp333_id9_id10_obstruction_verifier.py",
+    "cpp": "lp333_id9_id10_obstruction_verifier.cpp",
+    "independent": "lp333_independent_audit.py",
+    "fail_closed": true
+  },
+  "artifact_sha256": {
+    "verifier_py": "815a9402648d37e6aed917df96fdae0179e2dbdc0c019a59701068d14516f1f8",
+    "verifier_cpp": "fbcf7476d2ff90933c2056e48b10b3603705bfb6e59b4513f9b9328db89b46d6",
+    "independent_audit_py": "0bff460b64944fdf5992b1370c4cb9d778d2d80278330ddb29aacba50afe9ed9",
+    "affine_normalization_py": "e46ef36bb74e2ab64d6c80f95e6946eb4c2dd7c9bbe60a3903449116fbfd100d"
+  },
+  "disclosure": "AI assistance was used for code generation, literature discovery, and document preparation. All mathematical arguments, citations, computations, and the artifacts derived thereof have been independently checked by the author, who takes full responsibility for the mathematical content and for any errors that remain in it.",
+  "provenance": {
+    "original_derivation_and_primary_verifiers": "Claude Opus 5, via Claude Code",
+    "independent_audit_and_first_typeset_draft": "OpenAI GPT-5.6 Sol Pro",
+    "document_preparation": "Claude Opus 5, via Claude Code, in a session separate from the research"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "model": "LP333 shift-111 diagonal bound applied to IDs 2 and 7",
+  "status": "Human-readable summary of computed results. Not a machine-checked certificate: the verifiers recompute every fact below independently and do not read this file.",
+  "date": "2026-07-25",
+  "contribution": "Application of upstream's existing certificate; not a new argument.",
+  "attribution": "The mechanism is upstream's direct PB upper-bound certificate. The only new public-artifact observation is that the pinned artifact does not apply or record it for IDs 2 and 7.",
+  "attribution_evidence": [
+    "pinned proof_phase2 DEFAULT_IDS omits 2 and 7",
+    "pinned public cpsat results contain no id2 or id7 file",
+    "pinned master_status records both OPEN / not_exhausted"
+  ],
+  "upstream": {
+    "paper": "arXiv:2607.20765",
+    "pinned_commit": "43ddd9107a61197f3b7f91d1233e6dde1097cfbd"
+  },
+  "scope": "Common multipliers, both exactly fixed and up to translation. The shift-111 bound itself is stated for the exactly-fixed case; the normalization result of the paper's Section 2 extends it to translations, since ID 2 and ID 7 are cyclic with ker N_g = im(1-g^-1). No claim about non-invariant LP(333), other multiplier groups, or H(668) existence.",
+  "translate_normalization": {
+    "2": {"generator": 112, "order": 3, "g_inverse": 223, "N_g": 3,   "ker_N_g": "111Z_333", "one_minus_g_inverse": 111, "image": "111Z_333", "normalizes": true},
+    "7": {"generator": 184, "order": 6, "g_inverse": 295, "N_g": 222, "ker_N_g": "3Z_333",   "one_minus_g_inverse": 39,  "image": "3Z_333",   "normalizes": true},
+    "verifier": "lp333_affine_normalization_verifier.py",
+    "success_marker": "AFFINE NORMALIZATION VERIFIED"
+  },
+  "excluded": [
+    {
+      "id": 2,
+      "elements": [
+        1,
+        112,
+        223
+      ],
+      "order": 3,
+      "r": 185,
+      "generators": [
+        112
+      ]
+    },
+    {
+      "id": 7,
+      "elements": [
+        1,
+        73,
+        112,
+        184,
+        223,
+        295
+      ],
+      "order": 6,
+      "r": 95,
+      "generators": [
+        73,
+        112
+      ],
+      "note": "contains ID 2=<112> and inherits the obstruction"
+    }
+  ],
+  "argument": {
+    "bound": "PAF_x(s) >= 2*c(s)-333, where c(s)=#{i: idx(i)=idx(i+s)}",
+    "c_111": 222,
+    "c_222": 222,
+    "max_c_over_all_shifts": 222,
+    "bound_used_for_exclusion": 111,
+    "pair_lower_bound": 222,
+    "required_pair_value": -2,
+    "upstream_pb_record": {
+      "diagonal_constant": 222,
+      "coefficient_sum_per_sequence": 111,
+      "required_weighted_xor_sum": 334,
+      "maximum_weighted_xor_sum": 222,
+      "shortfall": 112
+    }
+  },
+  "sharp_minimum_aside": {
+    "lower_bound_proof": "222 directed terms are forced +1; the other 111 terms form 37 directed 3-cycles, each contributing xy+yz+zx >= -1, hence 222-37=185.",
+    "value": 185,
+    "witness": "x_i=-1 iff i=6 mod 9; +1 otherwise",
+    "witness_verified": {
+      "invariant_under_id2": true,
+      "invariant_under_id7": true,
+      "paf_111": 185,
+      "paf_222": 185,
+      "row_sum": 259
+    },
+    "caveat": "The witness is not an LP sequence; the exclusion uses only the weaker bound 111."
+  },
+  "verifier": {
+    "independent": "lp333_independent_audit.py",
+    "success_marker": "INDEPENDENT AUDIT VERIFIED"
+  },
+  "artifact_sha256": {
+    "independent_audit_py": "0bff460b64944fdf5992b1370c4cb9d778d2d80278330ddb29aacba50afe9ed9",
+    "affine_normalization_py": "e46ef36bb74e2ab64d6c80f95e6946eb4c2dd7c9bbe60a3903449116fbfd100d"
+  },
+  "disclosure": "AI assistance was used for code generation, literature discovery, and document preparation. All mathematical arguments, citations, computations, and the artifacts derived thereof have been independently checked by the author, who takes full responsibility for the mathematical content and for any errors that remain in it.",
+  "provenance": {
+    "application_and_cross_checks": "Claude Opus 5, via Claude Code",
+    "independent_audit_and_first_typeset_draft": "OpenAI GPT-5.6 Sol Pro",
+    "document_preparation": "Claude Opus 5, via Claude Code, in a session separate from the research"
+  }
+}

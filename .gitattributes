@@ -1,0 +1,5 @@
+# The packet is verified byte-for-byte against SHA256SUMS, so every text file
+# must check out with LF endings on every platform, regardless of core.autocrlf.
+* text=auto eol=lf
+
+*.pdf -text

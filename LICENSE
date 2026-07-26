@@ -1,0 +1,31 @@
+Copyright (c) 2026 Jiaquan Li
+
+This packet is released under two licenses, split by file type.
+
+The programs are licensed under the GNU General Public License, version 3 or
+later (SPDX: GPL-3.0-or-later). Full text in LICENSES/GPL-3.0.txt.
+
+    verifiers/lp333_id9_id10_obstruction_verifier.py
+    verifiers/lp333_id9_id10_obstruction_verifier.cpp
+    verifiers/lp333_independent_audit.py
+    verifiers/lp333_affine_normalization_verifier.py
+
+Everything else is licensed under the Creative Commons Attribution-ShareAlike
+4.0 International License (SPDX: CC-BY-SA-4.0). Full text in
+LICENSES/CC-BY-SA-4.0.txt.
+
+    lp333-fixed-multiplier-exclusions.pdf
+    lp333-fixed-multiplier-exclusions.tex
+    README.md
+    results/lp333-id9-id10-obstruction-summary.json
+    results/lp333-id2-id7-shift111-summary.json
+
+The two texts under LICENSES/ are reproduced verbatim from
+https://www.gnu.org/licenses/gpl-3.0.txt and
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt. They are the work
+of the Free Software Foundation and of Creative Commons respectively, and are
+not themselves covered by the grants above.
+
+The mathematical results are facts and are not subject to copyright. What these
+licenses cover is the expression of them: the prose, the typesetting, and the
+source code.

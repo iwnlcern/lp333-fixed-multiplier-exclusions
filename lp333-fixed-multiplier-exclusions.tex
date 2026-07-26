@@ -1,0 +1,572 @@
+\pdftrailerid{[<6E3F1C439F086F3394E131BC13CDA941><6E3F1C439F086F3394E131BC13CDA941>]}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amsthm, amssymb, amsfonts, mathtools, enumitem, fancyhdr, booktabs, array, microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+    pdftitle={Four Common-Multiplier Exclusions for Legendre Pairs of Length 333: Fixed and Up to Translation},
+    pdfauthor={Jiaquan Li},
+    pdfsubject={Legendre pairs, multiplier obstructions, Hadamard matrices},
+    pdfkeywords={Legendre pair, Hadamard matrix, periodic autocorrelation, multiplier, compression}
+}
+
+% Miscellaneous useful shortcuts
+\newcommand{\mdls}[1]{\ (\mathrm{mod}\ {#1})}
+\newcommand{\cmod}[2]{{#1} \mdls{#2}}
+\newcommand{\QED}[0]{\hfill $\blacksquare$}
+\newcommand{\remark}{\textit{Remark: }}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\PAF}{PAF}
+\DeclareMathOperator{\orb}{orb}
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Fill in the appropriate information below
+\pagestyle{fancy}
+\fancyhf{} % Clear default header/footer
+\fancyhead[L]{Common-multiplier exclusions for LP(333)} % Left header
+\fancyhead[R]{Jiaquan Li} % Right header
+\fancyfoot[C]{\thepage} % Page number in the center of the footer
+\setlength{\headheight}{15pt} % Adjust head height (if needed)
+\pagenumbering{arabic} % Use Arabic numerals for page numbering
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{\textbf{Four Common-Multiplier Exclusions\\for Legendre Pairs of Length 333}\\[0.4em]
+\large Fixed and up to translation}
+\author{Jiaquan Li\thanks{Independent researcher, unaffiliated.}\\[0.2em]
+\small\texttt{li.jack.services@gmail.com}}
+\date{July 25, 2026}
+
+\begin{document}
+\begin{flushright}
+    \footnotesize
+    \textcopyright\ 2026 Jiaquan Li\\
+    Document: CC BY-SA 4.0\\
+    Programs: GPL-3.0-or-later
+\end{flushright}
+\vspace{-3em}
+{\let\newpage\relax\maketitle} % keep the notice on the title page
+\thispagestyle{fancy}
+
+\begin{abstract}
+    Let $L = 333 = 9 \cdot 37$. Ramos, Hulak and de Queiroz \cite{RHQ} classify the common
+    multiplier subgroups of $(\Z/L\Z)^\times$ under which a Legendre pair of length $L$ can be
+    exactly invariant, and leave nine of them undecided. We settle four. Consider IDs 9 and 10,
+    the two order-$6$ groups with image $\{1, 4, 7\}$ modulo $9$ and image of order $6$ modulo
+    $37$. The orbit structure forces the $9$-compression of every normalized invariant sequence
+    to satisfy $\PAF_X(k) \equiv \cmod{5}{8}$ at all eight nonzero lags. Then, two such sequences
+    give $2$ modulo $8$, while the compressed Legendre identity demands $37(-2) = -74 \equiv
+    \cmod{6}{8}$. For IDs 2 and 7 we apply the shift-$111$ certificate already present in
+    \cite{RHQ}: every invariant sequence has $\PAF_x(111) \geq 111$, and thus a pair cannot reach
+    $-2$. Hence the open ledger drops from nine classes to five. Each of the four groups is
+    cyclic, and an elementary normalization lemma shows that every multiplier action up to
+    translation is translation-conjugate to an exactly-fixed one. The exclusions therefore hold
+    even when the two sequences are translated independently. Nothing here bears on Legendre
+    pairs with some other multiplier group, with trivial multiplier group, or with no nontrivial
+    multiplier symmetry, nor on the existence of a Hadamard matrix of order $668$.
+\end{abstract}
+
+\section{Setup}
+
+For a sign sequence $x = (x_0, \ldots, x_{L - 1}) \in \{\pm 1\}^L$, define the periodic
+autocorrelation by
+\begin{align*}
+    \PAF_x(s) = \sum_{i \in \Z_L} x_i x_{i + s}, \qquad s \in \Z_L.
+\end{align*}
+Suppose $(a, b) \in \{\pm 1\}^L \times \{\pm 1\}^L$. We call $(a, b)$ a \emph{Legendre pair} if
+\begin{align}
+    \label{eq:LP}
+    \PAF_a(s) + \PAF_b(s) = -2 \qquad \textrm{for all } s \neq 0.
+\end{align}
+Now, let $G \leq (\Z/L\Z)^\times$ act on $\Z_L$ by multiplication. The pair is \emph{exactly
+$G$-invariant} if both sequences are constant on the multiplication orbits, that is, $a_i =
+a_{gi}$ and $b_i = b_{gi}$ for all $g \in G$ and all $i$.
+
+Two remarks on scope. Firstly, exact invariance is stronger than the classical notion of a
+multiplier, which allows a translation. Observe that
+\begin{align*}
+    \gcd(73 - 1, 333) = 9, \qquad \gcd(85 - 1, 333) = 3,\\
+    \gcd(121 - 1, 333) = 3, \qquad \gcd(112 - 1, 333) = 111,
+\end{align*}
+and thus an arbitrary translation cannot be removed by shifting the sequence. Section
+\ref{sec:affine} shows that the translations actually arising from a finite-order multiplier
+relation are not arbitrary, and that for the four groups treated here they can always be removed.
+Secondly, ``open'' below always means undecided, never feasible. We construct no Legendre pair,
+and nothing here bears on the existence of a Hadamard matrix of order $668$.
+
+Now, for $L = 9 \cdot 37$, define the \emph{$9$-compression} of $x$ by
+\begin{align*}
+    X_j = \sum_{r = 0}^{36} x_{j + 9r}, \qquad j \in \Z_9.
+\end{align*}
+
+\begin{lemma}[Compressed autocorrelation]
+    \label{lem:compression}
+    For all $k \in \Z_9$, we have that
+    \begin{align*}
+        \PAF_X(k) = \sum_{d = 0}^{36} \PAF_x(k + 9d),
+    \end{align*}
+    where the lags on the right are read modulo $333$.
+\end{lemma}
+
+\begin{proof}
+    Expand and substitute $d = s - r$ in $\Z_{37}$:
+    \begin{align*}
+        \PAF_X(k) &= \sum_{j = 0}^{8} \sum_{r, s = 0}^{36} x_{j + 9r} x_{j + k + 9s}\\
+        &= \sum_{d = 0}^{36} \sum_{j = 0}^{8} \sum_{r = 0}^{36} x_{j + 9r} x_{j + 9r + k + 9d}\\
+        &= \sum_{d = 0}^{36} \PAF_x(k + 9d). \qedhere
+    \end{align*}
+\end{proof}
+
+\begin{corollary}
+    \label{cor:compressed-LP}
+    Suppose $(a, b)$ is a Legendre pair of length $333$ with $9$-compressions $A$ and $B$. Then,
+    $\PAF_A(k) + \PAF_B(k) = 37(-2) = -74$ for $k = 1, \ldots, 8$.
+\end{corollary}
+
+\begin{proof}
+    Suppose $k \not\equiv \cmod{0}{9}$. Then, none of the $37$ lags $k + 9d$ vanishes modulo
+    $333$. Apply Lemma \ref{lem:compression} to both sequences and sum the $37$ instances of
+    \eqref{eq:LP}.
+\end{proof}
+
+\begin{lemma}[Normalization]
+    \label{lem:rowsum}
+    The row sums of a Legendre pair are independently $\pm 1$, and either sequence may be negated
+    without affecting \eqref{eq:LP} or its invariance. Thus both may be taken to have row sum
+    $+1$.
+\end{lemma}
+
+\begin{proof}
+    Observe that $\sum_s \PAF_x(s) = \left(\sum_i x_i\right)^2$. Then, summing the two
+    autocorrelation functions over all $333$ shifts gives
+    \begin{align*}
+        \left(\sum_i a_i\right)^2 + \left(\sum_i b_i\right)^2 = 2 \cdot 333 + 332(-2) = 2.
+    \end{align*}
+    Both row sums are odd, and thus each is $\pm 1$. Negating a sequence globally changes neither
+    its autocorrelation nor its constancy on orbits.
+\end{proof}
+
+\section{Affine multipliers normalize to fixed multipliers}
+\label{sec:affine}
+
+The classical notion of a multiplier allows a translation, and the rest of this note treats the
+exactly-fixed case. For the four groups excluded below the two notions agree, and this section
+proves it. Nothing here depends on the arguments of Sections \ref{sec:mod8} and
+\ref{sec:shift111}.
+
+For $g \in (\Z/333\Z)^\times$ and $c \in \Z_{333}$, define operators on $\{\pm 1\}^{333}$ by
+\begin{align*}
+    (M_g x)_i = x_{gi}, \qquad (T_c x)_i = x_{i + c}.
+\end{align*}
+We say $g$ is a \emph{multiplier with translation} for $x$ if $M_g x = T_c x$ for some $c$, that
+is, if $x_{gi} = x_{i + c}$ for all $i$. The two sequences of a pair need not use the same
+constant.
+
+\begin{lemma}[Trivial translation stabilizer]
+    \label{lem:stabilizer}
+    Suppose $x$ belongs to a Legendre pair of length $333$ and $T_h x = x$. Then, $h = 0$.
+\end{lemma}
+
+\begin{proof}
+    Translation by $h$ partitions $\Z_{333}$ into cycles, each of length $\ell = 333/\gcd(h,
+    333)$. Since $x$ is constant on every cycle, its row sum is divisible by $\ell$. However, by
+    Lemma \ref{lem:rowsum} that row sum is $\pm 1$, and thus $\ell = 1$. Hence $\gcd(h, 333) =
+    333$, so $h = 0$.
+\end{proof}
+
+\begin{proposition}
+    \label{prop:normalize}
+    Let $g$ have order $m$ in $(\Z/333\Z)^\times$, and put
+    \begin{align*}
+        N_g = 1 + g^{-1} + \cdots + g^{-(m - 1)} \in \Z_{333}.
+    \end{align*}
+    Suppose $x$ belongs to a Legendre pair and $M_g x = T_c x$. Then, $N_g c = 0$. Furthermore,
+    $T_d x$ is exactly fixed by $g$ for some $d$ if and only if $c \in \operatorname{im}(1 -
+    g^{-1})$.
+\end{proposition}
+
+\begin{proof}
+    Observe that $M_g T_d = T_{g^{-1}d} M_g$, since both send $x$ to the sequence $i \mapsto
+    x_{gi + d}$. Then, iterating $M_g x = T_c x$ a total of $m$ times gives
+    \begin{align*}
+        M_g^m x = T_{N_g c} x.
+    \end{align*}
+    Since $g^m = 1$ we have $M_g^m x = x$, and thus $T_{N_g c} x = x$. Lemma
+    \ref{lem:stabilizer} gives $N_g c = 0$.
+
+    Now, put $y = T_d x$. Then,
+    \begin{align*}
+        M_g y = M_g T_d x = T_{g^{-1}d} M_g x = T_{g^{-1}d + c} x,
+    \end{align*}
+    and this equals $y = T_d x$ if and only if $T_{g^{-1}d + c - d} x = x$. By Lemma
+    \ref{lem:stabilizer} that holds if and only if $c = (1 - g^{-1})d$, as desired.
+\end{proof}
+
+Each of the four groups excluded below is cyclic. Taking the generators listed here, all the
+relevant arithmetic in $\Z_{333}$ is as follows.
+
+\begin{center}
+    \begin{tabular}{@{}rrrrrrrr@{}}
+        \toprule
+        ID & $g$ & $m$ & $g^{-1}$ & $N_g$ & $\ker N_g$ & $1 - g^{-1}$ &
+        $\operatorname{im}(1 - g^{-1})$\\
+        \midrule
+        2  & 112 & 3 & 223 & 3   & $111\Z_{333}$ & 111 & $111\Z_{333}$\\
+        7  & 184 & 6 & 295 & 222 & $3\Z_{333}$   & 39  & $3\Z_{333}$\\
+        9  & 85  & 6 & 286 & 222 & $3\Z_{333}$   & 48  & $3\Z_{333}$\\
+        10 & 175 & 6 & 196 & 222 & $3\Z_{333}$   & 138 & $3\Z_{333}$\\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\noindent
+Observe that $\gcd(39, 333) = \gcd(48, 333) = \gcd(138, 333) = 3$, and that $\gcd(111, 333) =
+111$. Hence $\ker N_g = \operatorname{im}(1 - g^{-1})$ in every row.
+
+\begin{corollary}
+    \label{cor:four-normalize}
+    Let $G$ be one of $G_2$, $G_7$, $G_9$, $G_{10}$, with generator $g$ as above, and suppose
+    $(a, b)$ is a Legendre pair of length $333$ admitting $g$ as a multiplier with translation
+    for each sequence. Then, there are translations $d_a$ and $d_b$ such that $(T_{d_a} a,
+    T_{d_b} b)$ is a Legendre pair that is exactly $G$-invariant.
+\end{corollary}
+
+\begin{proof}
+    Write $M_g a = T_{c_a} a$ and $M_g b = T_{c_b} b$. By Proposition \ref{prop:normalize} both
+    $c_a$ and $c_b$ lie in $\ker N_g$, which by the table equals $\operatorname{im}(1 - g^{-1})$.
+    The same proposition then supplies $d_a$ and $d_b$ making $T_{d_a} a$ and $T_{d_b} b$ exactly
+    fixed by $g$, and hence by $G = \langle g \rangle$. Observe that $\PAF_{T_d x}(s) =
+    \PAF_x(s)$ for all $s$, since translation permutes the terms of the sum. Thus the translated
+    pair still satisfies \eqref{eq:LP}.
+\end{proof}
+
+\remark The equality $\ker N_g = \operatorname{im}(1 - g^{-1})$ is not automatic. For ID 3, with
+generator $g = 10$ of order $3$, we have $g^{-1} = 100$ and $N_g = 111$, so $\ker N_g =
+3\Z_{333}$. However, $1 - g^{-1} = 234$ and $\gcd(234, 333) = 9$, so $\operatorname{im}(1 -
+g^{-1}) = 9\Z_{333}$ is strictly smaller. Proposition \ref{prop:normalize} therefore settles
+nothing about ID 3 in either direction.
+
+\section{IDs 9 and 10: a congruence modulo 8}
+\label{sec:mod8}
+
+Throughout this section, let $G \leq (\Z/333\Z)^\times$ have order $6$, image $\{1, 4, 7\}$
+modulo $9$, and image of order $6$ modulo $37$. In the classification of \cite{RHQ} these are
+exactly IDs 9 and 10, with
+\begin{align*}
+    G_9 = \{1, 73, 85, 211, 232, 286\}, \qquad G_{10} = \{1, 73, 121, 175, 196, 322\}.
+\end{align*}
+
+\subsection{The forced shape of the compression}
+
+The image $\{1, 4, 7\}$ acts on $\Z_9$ with orbits $\{0\}$, $\{3\}$, $\{6\}$, $\{1, 4, 7\}$ and
+$\{2, 5, 8\}$. Then, the $9$-compression of a $G$-invariant sequence has the form
+\begin{align}
+    \label{eq:shape}
+    X = (p, u, v, q, u, v, r, u, v),
+\end{align}
+and we set $s = p + q + r$ and $t = u + v$.
+
+Now, fix a compressed position $j \in \{0, 3, 6\}$. Its $37$-point fibre is preserved by $G$. The
+order-$6$ image modulo $37$ splits that fibre into one fixed point and six orbits of size $6$.
+Then, each of $p, q, r$ has the form $\delta + 6(\eps_1 + \cdots + \eps_6)$ for some
+$\delta, \eps_i \in \{\pm 1\}$. A sum of six signs is even, and thus
+\begin{align}
+    \label{eq:pqr-mod12}
+    p, q, r \equiv \cmod{\pm 1}{12}.
+\end{align}
+Observe also that every compressed entry is a sum of $37$ signs, and thus $u$ and $v$ are odd.
+
+Normalizing by Lemma \ref{lem:rowsum} gives
+\begin{align}
+    \label{eq:rowsum}
+    s + 3t = 1.
+\end{align}
+Since $u$ and $v$ are odd, $t$ is even. Suppose for contradiction that $t \equiv \cmod{2}{4}$.
+Then, $3t \equiv \cmod{6}{12}$, and \eqref{eq:rowsum} gives $s \equiv \cmod{7}{12}$. However, by
+\eqref{eq:pqr-mod12} a sum of three residues independently $\pm 1$ modulo $12$ lies in $\{3, 1,
+11, 9\}$, a contradiction. Hence
+\begin{align}
+    \label{eq:st}
+    t \equiv \cmod{0}{4} \qquad \textrm{and} \qquad s \equiv \cmod{1}{12}.
+\end{align}
+
+\subsection{Lags 1, 2, 4, 5, 7, 8}
+
+Expanding \eqref{eq:shape} gives the common value
+\begin{align}
+    \label{eq:generic-lags}
+    \PAF_X(k) = st + 3uv, \qquad k \in \{1, 2, 4, 5, 7, 8\}.
+\end{align}
+By \eqref{eq:st}, the product $(s - 1)t$ is divisible by $8$, and thus $st \equiv \cmod{t}{8}$.
+Observe that $t$ and $uv$ are coupled:
+\begin{itemize}
+    \item Suppose $t \equiv \cmod{0}{8}$. Then, $v \equiv \cmod{-u}{8}$ and $uv \equiv -u^2
+    \equiv \cmod{7}{8}$.
+    \item Suppose $t \equiv \cmod{4}{8}$. Then, $v \equiv \cmod{4 - u}{8}$ and $uv \equiv 4u - u^2
+    \equiv \cmod{3}{8}$.
+\end{itemize}
+The first case gives $0 + 3 \cdot 7 \equiv \cmod{5}{8}$ in \eqref{eq:generic-lags}, and the
+second gives $4 + 3 \cdot 3 \equiv \cmod{5}{8}$. Hence
+\begin{align}
+    \label{eq:six-lags}
+    \PAF_X(k) \equiv \cmod{5}{8}, \qquad k = 1, 2, 4, 5, 7, 8.
+\end{align}
+
+\remark The coupling cannot be dropped. Treating $t$ and $uv$ as independent admits a residue
+that no invariant sequence attains.
+
+\subsection{Lags 3 and 6}
+
+At lag $3$, expanding \eqref{eq:shape} gives
+\begin{align}
+    \label{eq:lag3}
+    \PAF_X(3) = pq + qr + rp + 3u^2 + 3v^2.
+\end{align}
+By \eqref{eq:pqr-mod12} we may write $p = \eps_p + 12P$, $q = \eps_q + 12Q$ and $r = \eps_r +
+12R$ for some $\eps_p, \eps_q, \eps_r \in \{\pm 1\}$. Since $s \equiv \cmod{1}{12}$, the sum
+$\eps_p + \eps_q + \eps_r$ is exactly $1$. Then, two of the three signs are $+1$ and one is $-1$,
+implying that
+\begin{align*}
+    \eps_p \eps_q + \eps_q \eps_r + \eps_r \eps_p = -1.
+\end{align*}
+Observe that each of $\eps_q + \eps_r$, $\eps_p + \eps_r$ and $\eps_p + \eps_q$ is even, and thus
+the cross terms contribute a multiple of $24$. Hence
+\begin{align*}
+    pq + qr + rp &\equiv -1 + 12\left(P(\eps_q + \eps_r) + Q(\eps_p + \eps_r) + R(\eps_p +
+    \eps_q)\right)\\
+    &\equiv -1 \equiv \cmod{7}{8}.
+\end{align*}
+Odd squares are $1$ modulo $8$, and thus $3u^2 + 3v^2 \equiv \cmod{6}{8}$. Then, \eqref{eq:lag3}
+gives
+\begin{align}
+    \label{eq:lag3-five}
+    \PAF_X(3) \equiv \cmod{5}{8}.
+\end{align}
+Lag $6$ follows by the symmetry $\PAF_X(k) = \PAF_X(9 - k)$.
+
+\remark This subsection does not depend on the previous one. Lags $3$ and $6$ are not of the form
+\eqref{eq:generic-lags}, and \eqref{eq:lag3-five} follows from \eqref{eq:lag3} alone.
+
+\begin{theorem}
+    \label{thm:id9-id10}
+    No Legendre pair of length $333$ is exactly $G_9$-invariant or exactly $G_{10}$-invariant.
+\end{theorem}
+
+\begin{proof}
+    By \eqref{eq:six-lags} and \eqref{eq:lag3-five}, the compression of every normalized
+    invariant sequence satisfies $\PAF_X(k) \equiv \cmod{5}{8}$ for $k = 1, \ldots, 8$. Then, two
+    such sequences have combined value $5 + 5 \equiv \cmod{2}{8}$ at all nonzero compressed lags.
+    However, Corollary \ref{cor:compressed-LP} forces the exact value $-74 \equiv \cmod{6}{8}$, a
+    contradiction.
+\end{proof}
+
+\section{IDs 2 and 7: the shift-111 certificate}
+\label{sec:shift111}
+
+We now apply the direct pseudo-Boolean upper-bound certificate of \cite{RHQ}. The mechanism and
+the arithmetic are theirs, and Section \ref{sec:attribution} says what is and is not claimed
+here.
+
+Let $G$ be a multiplier group, let $\orb_G(i)$ denote the multiplication orbit of $i$, and put
+\begin{align*}
+    c_G(s) = \#\{i \in \Z_{333} : \orb_G(i) = \orb_G(i + s)\}.
+\end{align*}
+
+\begin{lemma}
+    \label{lem:diagonal-bound}
+    Every $G$-invariant sign sequence satisfies $\PAF_x(s) \geq 2c_G(s) - 333$.
+\end{lemma}
+
+\begin{proof}
+    The $c_G(s)$ terms of $\PAF_x(s)$ whose two indices share an orbit are forced to $+1$. Each
+    of the remaining $333 - c_G(s)$ terms is at least $-1$, as desired.
+\end{proof}
+
+Consider ID 2, the order-$3$ group $G_2 = \langle 112 \rangle = \{1, 112, 223\}$. Since $112 - 1
+= 111$, we have that $112i \equiv \cmod{i + 111}{333}$ for $i \equiv \cmod{1}{3}$, and $223i
+\equiv \cmod{i + 111}{333}$ for $i \equiv \cmod{2}{3}$. Then, each of the $222$ indices not
+divisible by $3$ shares its orbit $\{i, i + 111, i + 222\}$ with its translate by $111$. Observe
+that every multiple of $3$ is fixed by both $112$ and $223$, and thus contributes nothing
+further. Hence
+\begin{align}
+    \label{eq:c111}
+    c_{G_2}(111) = c_{G_2}(222) = 222,
+\end{align}
+and Lemma \ref{lem:diagonal-bound} gives
+\begin{align}
+    \label{eq:one-seq-111}
+    \PAF_x(111) \geq 2 \cdot 222 - 333 = 111.
+\end{align}
+Now, ID 7 is $G_7 = \{1, 73, 112, 184, 223, 295\}$, which contains $G_2$. Then, every
+$G_7$-invariant sequence is $G_2$-invariant and satisfies the same bound.
+
+\begin{theorem}
+    \label{thm:id2-id7}
+    No Legendre pair of length $333$ is exactly $G_2$-invariant or exactly $G_7$-invariant.
+\end{theorem}
+
+\begin{proof}
+    Applying \eqref{eq:one-seq-111} to both sequences gives $\PAF_a(111) + \PAF_b(111) \geq 222$.
+    However, \eqref{eq:LP} requires $-2$, a contradiction.
+\end{proof}
+
+In the pseudo-Boolean formulation of \cite{RHQ} this is a required weighted XOR sum of $334$
+against a maximum of $222$, a shortfall of $112$.
+
+\subsection{Sharpness of the one-sequence bound}
+
+The exclusion needs only the bound $111$. However, the exact minimum of $\PAF_x(111)$ over
+invariant sign sequences is $185$. Observe that of the $333$ directed terms, $222$ are forced to
+$+1$ as above. The remaining $111$ terms are supported on the indices divisible by $3$, and form
+$37$ directed $3$-cycles. Since $xy + yz + zx \geq -1$ for all signs $x, y, z$, we have that
+$\PAF_x(111) \geq 222 - 37 = 185$. Equality holds for
+\begin{align*}
+    x_i = \begin{cases}
+        -1, &i \equiv \cmod{6}{9},\\
+        +1, &\textrm{otherwise.}
+    \end{cases}
+\end{align*}
+Observe that the residue class $6$ is preserved by the images modulo $9$ of both $G_2$ and $G_7$,
+and thus this sequence is invariant under both. Direct computation gives $\PAF_x(111) =
+\PAF_x(222) = 185$. Its row sum is $259$, and thus it is not a Legendre-pair sequence; we include
+it only to certify sharpness.
+
+\section{Effect on the ledger}
+\label{sec:ledger}
+
+Corollary \ref{cor:four-normalize} removes the exactly-fixed qualifier for the four groups at
+hand.
+
+\begin{theorem}
+    \label{thm:translate}
+    Let $G$ be one of $G_2$, $G_7$, $G_9$, $G_{10}$. Then, no Legendre pair of length $333$
+    admits $G$ as a common multiplier group, even when the two sequences are allowed independent
+    translations.
+\end{theorem}
+
+\begin{proof}
+    Suppose such a pair existed. By Corollary \ref{cor:four-normalize} some translation of it is
+    a Legendre pair that is exactly $G$-invariant. However, Theorems \ref{thm:id9-id10} and
+    \ref{thm:id2-id7} exclude that, a contradiction.
+\end{proof}
+
+Theorems \ref{thm:id9-id10} and \ref{thm:id2-id7} move the open ledger of \cite{RHQ} as follows.
+
+\begin{center}
+    \begin{tabular}{@{}llr@{}}
+        \toprule
+        after & open IDs & count\\
+        \midrule
+        \cite{RHQ}, as pinned & 0, 1, 2, 3, 4, 5, 7, 9, 10 & 9\\
+        Section \ref{sec:mod8} (IDs 9, 10) & 0, 1, 2, 3, 4, 5, 7 & 7\\
+        Section \ref{sec:shift111} (IDs 2, 7) & 0, 1, 3, 4, 5 & 5\\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\begin{center}
+    \begin{tabular}{@{}rrrl@{}}
+        \toprule
+        ID & order & orbit variables per sequence & status\\
+        \midrule
+        0 & 1 & 333 & trivial group; no compression\\
+        1 & 2 & 171 & open\\
+        3 & 3 & 117 & open; the control of Section \ref{sec:verification} is over-cap\\
+        4 & 3 & 113 & open; reduced but not decided\\
+        5 & 3 & 113 & open; reduced but not decided\\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\section{Attribution}
+\label{sec:attribution}
+
+The congruence of Section \ref{sec:mod8} is not among the obstructions recorded in \cite{RHQ}.
+Their general $9$-compression program skips subgroups with nontrivial image modulo $9$, which is
+exactly where IDs 9 and 10 sit. We claim no more than that, and leave novelty against the wider
+literature to specialists.
+
+The argument of Section \ref{sec:shift111} is not ours. It is the certificate of \cite{RHQ},
+applied there to six other families with the same $334 > 222$ arithmetic. We record only that the
+pinned public artifact does not apply it to IDs 2 and 7: the two are absent from its
+\texttt{DEFAULT\_IDS} list, have no result files, and appear as \texttt{OPEN / not\_exhausted} in
+\texttt{master\_status.json}. Nothing follows about unpublished calculations by those authors.
+
+\section{Computational verification}
+\label{sec:verification}
+
+Four standalone programs accompany this note: two primary verifiers, in Python and in C++, a
+third audit written independently of both, and a fourth covering Section \ref{sec:affine}. Each
+regenerates the subgroup images and orbit data from the definitions rather than from stored
+tables. For IDs 9 and 10 the first three agree on the following.
+
+\begin{center}
+    \begin{tabular}{@{}lr@{}}
+        \toprule
+        quantity & value\\
+        \midrule
+        multiplication orbits & 59\\
+        orbit-size histogram & $1^3\,3^2\,6^{54}$\\
+        raw compressed configurations & $3{,}962{,}336$\\
+        configurations of row sum one & $33{,}342$\\
+        values at lags $1, 2, 4, 5, 7, 8$ & $228$ values in $[-4107, -3]$\\
+        values at lags $3, 6$ & $376$ values in $[-1363, 8213]$\\
+        residues at all nonzero lags & $\{5\}$ modulo $8$\\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\noindent
+Observe that no pair of achievable values, exact or merely compatible modulo $8$, sums to $-74$.
+The independent audit also recomputes \eqref{eq:c111}, the bound \eqref{eq:one-seq-111}, and the
+sequence attaining $185$.
+
+Now, two controls guard against a vacuous test. Firstly, ID 7 is fully enumerated as a negative
+control for the mechanism of Section \ref{sec:mod8}. Its image modulo $37$ has order $2$, its
+residue sets are $\{1, 5\}$, and exact value pairs such as $(-67, -7)$ do sum to $-74$ at lag
+$1$. Then, the verifiers report it \texttt{NOT\_EXCLUDED\_BY\_THIS\_MOD8\_TEST}. This is not an
+existence claim, and ID 7 is excluded by Section \ref{sec:shift111} instead. Secondly, ID 3
+exceeds the configured enumeration cap and is reported
+\texttt{UNKNOWN\_CONTROL\_ENUMERATION\_CAP}. We draw no verdict from data that was never
+computed.
+
+The fourth program covers Section \ref{sec:affine}. It rebuilds each group from its generator,
+computes $N_g$, enumerates $\ker N_g$ and $\operatorname{im}(1 - g^{-1})$, and asserts that the
+two agree for IDs 2, 7, 9 and 10. It also asserts the strict containment for ID 3, so that the
+control cannot pass vacuously. This is $333$-element modular arithmetic and needs no solver.
+
+Note that the verifiers fail closed. They print their success markers only after all
+load-bearing checks pass, reject a mutated subgroup rather than silently repairing it, and
+refuse to run under \texttt{-O}, where the Python assertions would be disabled.
+
+\section*{Acknowledgment}
+
+AI assistance was used for code generation, literature discovery, and document preparation. The
+original derivation and the two primary verifiers were produced with Claude Opus 5 through Claude
+Code; the independent audit and the first typeset draft with OpenAI's GPT-5.6 Sol Pro; and the
+present document with Claude Opus 5 again, in a session separate from the research. All
+mathematical arguments, citations, computations, and the artifacts derived thereof have been
+independently checked by the author, who takes full responsibility for the mathematical content
+of this note and for any errors that remain in it.
+
+\begin{thebibliography}{9}
+    \bibitem{RHQ}
+    A.~F. Ramos, D.~B. Hulak, and R.~J.~G.~B. de Queiroz,
+    \textit{Multiplier obstructions for Legendre pairs of length 333},
+    arXiv:2607.20765 (2026).
+    Public artifact pinned at commit
+    \texttt{43ddd9107a61197f3b7f91d1233e6dde1097cfbd}.
+\end{thebibliography}
+
+\end{document}
