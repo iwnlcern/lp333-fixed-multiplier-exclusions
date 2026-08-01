@@ -1,5 +1,14 @@
 # Common-multiplier exclusions for Legendre pairs of length 333
 
+In simple terms: A Legendre pair is a pair of ±1 sequences whose correlations cancel 
+in a precise way; they're building blocks for Hadamard matrices, one of the oldest 
+open constructions in combinatorial design theory. For length 333, prior work left 
+nine symmetry classes ("multiplier classes") unresolved. This repository closes four 
+of them — two by a new modular obstruction, two by applying an existing certificate — shrinking 
+the open ledger to five. The paper is self-contained, and every computational claim 
+ships with an independent verifier you can run in seconds without any solver or network access.
+
+
 Four of the nine multiplier classes left open by Ramos, Hulak and de Queiroz
 (arXiv:2607.20765) are excluded. IDs 9 and 10 fall to a congruence modulo 8 on
 the 9-compression; IDs 2 and 7 fall to the shift-111 certificate already present
