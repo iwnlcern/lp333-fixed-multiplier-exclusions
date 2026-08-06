@@ -8,6 +8,18 @@ of them — two by a new modular obstruction, two by applying an existing certif
 the open ledger to five. The paper is self-contained, and every computational claim 
 ships with an independent verifier you can run in seconds without any solver or network access.
 
+## Results at a glance
+
+| IDs | before | after | mechanism |
+| --- | --- | --- | --- |
+| 9, 10 | open | excluded | mod-8 obstruction on the 9-compression (new; §3–4) |
+| 2, 7 | open | excluded | shift-111 certificate (upstream's, applied; §6) |
+| 0, 1, 3, 4, 5 | open | open | ID 3 hits the enumeration cap; no verdict from uncomputed data |
+
+The ledger goes from {0,1,2,3,4,5,7,9,10} to {0,1,3,4,5}. Excluded means excluded in
+the §2 scope — exactly-fixed and up-to-translation actions. Nothing here constructs
+an LP(333), and nothing bears on Hadamard order 668.
+
 
 Four of the nine multiplier classes left open by Ramos, Hulak and de Queiroz
 (arXiv:2607.20765) are excluded. IDs 9 and 10 fall to a congruence modulo 8 on
@@ -34,6 +46,14 @@ on the existence of a Hadamard matrix of order 668.
 The shift-111 argument for IDs 2 and 7 is upstream's, not mine; §6 of the paper
 sets out what is and is not claimed.
 
+## What is mine and what is not
+
+The mod-8 obstruction and its proof are mine (§3–4), as are the §2 normalization
+reduction, three of the four verifiers, and the packaging. The shift-111 certificate
+excluding IDs 2 and 7 is upstream's — applied and re-verified here, not re-derived.
+AI assistance is itemized in the Acknowledgment; every argument and computation was
+checked by me, and remaining errors are mine.
+
 ## Contents
 
 | path | |
@@ -47,6 +67,15 @@ sets out what is and is not claimed.
 | `results/` | JSON summaries of the two results |
 | `SHA256SUMS` | digests of everything above |
 | `LICENSE`, `LICENSES/` | reuse terms, and the two license texts |
+
+## How the pieces fit
+
+The paper reduces the general action to the exactly-fixed case (§2), derives the
+obstruction (§3–4), and hands the claim to the programs: two primary verifiers
+(Python and C++, independent implementations), an audit written separately from
+both, and the §2 normalization check. SHA256SUMS covers the lot. Two outputs are
+controls, not results — ID 7 fails the mod-8 test on purpose, and ID 3 stays honest
+about its cap.
 
 The JSON files under `results/` are human-readable records, not machine-checked
 certificates: no verifier reads them, and editing one would not cause any check
